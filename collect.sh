@@ -39,7 +39,7 @@ do
   fi
 
   echo -e "\nDirectory Contents"
-  ls -AlhtS $DEST/*
+  ls -1shS $DEST/*
 done < $1
 
 if [ $(command -v tree) ]; then

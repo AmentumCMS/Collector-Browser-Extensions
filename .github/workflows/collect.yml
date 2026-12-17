@@ -29,7 +29,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: true
           lfs: true
@@ -50,6 +50,7 @@ jobs:
             ${{ vars.COLLECTOR }}-${{ needs.Date.outputs.Date }}.bundle.sha
 
       - name: Upload bundle and hash
+        uses: actions/upload-artifact@v7
         uses: actions/upload-artifact@v7
         with:
           name: ${{ vars.COLLECTOR }}-${{ needs.Date.outputs.Date }}.bundle
@@ -72,6 +73,7 @@ jobs:
 
       - name: Upload Tarchive, ToC, and hash
         uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ vars.COLLECTOR }}-code-${{ needs.Date.outputs.Date }}.tgz
           path: ${{ vars.COLLECTOR }}-code-${{ needs.Date.outputs.Date }}.tgz*
@@ -85,7 +87,7 @@ jobs:
   
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Run Collection Script for extensions_github.txt
         run: ./collect.sh extensions_github.txt
@@ -139,6 +141,7 @@ jobs:
         run: ls -1Ssh *.iso*
 
       - name: Upload iso artifacts
+        uses: actions/upload-artifact@v7
         uses: actions/upload-artifact@v7
         with:
           name: extensions_github-${{ needs.Date.outputs.Date }}.iso
@@ -236,12 +239,14 @@ jobs:
 
       # - name: Upload Tarchive, ToC, and hash
       #   uses: actions/upload-artifact@v7
+      #   uses: actions/upload-artifact@v7
       #   with:
       #     name: ${{ vars.COLLECTOR }}-CRX-${{ needs.Date.outputs.Date }}.tgz
       #     path: ${{ vars.COLLECTOR }}-CRX-${{ needs.Date.outputs.Date }}.tgz*
       #     if-no-files-found: error
 
       # - name: Upload artifacts
+      #   uses: actions/upload-artifact@v7
       #   uses: actions/upload-artifact@v7
       #   with:
       #     name: browser-extensions
@@ -257,7 +262,7 @@ jobs:
       pull-requests: read
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install mkisofs
         run: |
@@ -265,6 +270,7 @@ jobs:
           sudo apt-get install -y mkisofs isomd5sum wget
 
       - name: Download Artifacts
+        uses: actions/download-artifact@v8
         uses: actions/download-artifact@v8
         with:
           merge-multiple: true
@@ -292,6 +298,7 @@ jobs:
 
       # - name: Upload Artifact Hash File
       #   uses: actions/upload-artifact@v7
+      #   uses: actions/upload-artifact@v7
       #   with:
       #     name: ${{ vars.COLLECTOR }}-${{ needs.Date.outputs.Date }}.sha
       #     path: ${{ vars.COLLECTOR }}/${{ vars.COLLECTOR }}-${{ needs.Date.outputs.Date }}.sha
@@ -304,6 +311,7 @@ jobs:
           cp -v ${{ vars.COLLECTOR }}-${{ needs.Date.outputs.Date }}.iso.txt ${{ vars.COLLECTOR }}/
 
       - name: Upload ISO ToC artifact
+        uses: actions/upload-artifact@v7
         uses: actions/upload-artifact@v7
         with:
           name: ${{ vars.COLLECTOR }}-${{ needs.Date.outputs.Date }}.iso.txt
@@ -346,7 +354,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Download Artifacts
         uses: actions/download-artifact@v8
@@ -374,6 +382,7 @@ jobs:
 
       - name: Create Release
         id: create_release
+        uses: softprops/action-gh-release@v3
         uses: softprops/action-gh-release@v3
         with:
           name: ${{ vars.COLLECTOR }} ${{ needs.Date.outputs.Date }}
